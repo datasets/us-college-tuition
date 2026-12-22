@@ -273,7 +273,7 @@
             ],
             "mark": {
               "type": "text",
-              "align": "middle",
+              "align": "center",
               "dx": 0,
               "dy": -12,
               "fontSize": 12,
@@ -299,7 +299,7 @@
             ],
             "mark": {
               "type": "text",
-              "align": "end",
+              "align": "right",
               "dx": 0,
               "dy": 22,
               "fontSize": 12,
@@ -435,7 +435,7 @@
             ],
             "mark": {
               "type": "text",
-              "align": "end",
+              "align": "right",
               "dx": 0,
               "dy": 20,
               "fontSize": 12,
@@ -461,7 +461,7 @@
             ],
             "mark": {
               "type": "text",
-              "align": "end",
+              "align": "right",
               "dx": 0,
               "dy": 18,
               "fontSize": 12,
