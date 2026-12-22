@@ -1,0 +1,486 @@
+{
+  "name": "us-college-tuition",
+  "title": "US College Tuition and Fees by Year",
+  "description": "After inflation, tuition at US public four-year colleges has fallen 13% since 2015, to $9,900 a year, though it is still four times its 1963 level. Average tuition, fees, room and board at public and private colleges since 1963.",
+  "keywords": [
+    "average college tuition by year",
+    "us college tuition history",
+    "cost of college over time",
+    "public vs private college tuition",
+    "tuition adjusted for inflation",
+    "community college tuition"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US federal government work, public domain in the US",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US National Center for Education Statistics: Digest of Education Statistics 2024, table 330.10",
+      "path": "https://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 800,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "tuition-by-year": {
+          "key": "academic_year",
+          "dateField": "start_year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "tuition-by-year",
+      "path": "data/tuition-by-year.csv",
+      "title": "Average tuition and fees by type of college, one row per academic year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "academic_year"
+        ],
+        "fields": [
+          {
+            "name": "academic_year",
+            "type": "string",
+            "description": "Academic year, for example 2023-24."
+          },
+          {
+            "name": "start_year",
+            "type": "integer",
+            "description": "Calendar year the academic year starts in."
+          },
+          {
+            "name": "public_4_year",
+            "type": "integer",
+            "description": "Average tuition and required fees at public four-year colleges, in the dollars of the day."
+          },
+          {
+            "name": "public_4_year_real",
+            "type": "integer",
+            "description": "The same, adjusted for inflation to the latest academic year in the file (2023-24 dollars)."
+          },
+          {
+            "name": "public_2_year",
+            "type": "integer",
+            "description": "Average tuition and required fees at public two-year colleges, mostly community colleges, in the dollars of the day."
+          },
+          {
+            "name": "public_2_year_real",
+            "type": "integer",
+            "description": "The same, adjusted for inflation to the latest academic year in the file (2023-24 dollars)."
+          },
+          {
+            "name": "private_nonprofit_4_year",
+            "type": "integer",
+            "description": "Average tuition and required fees at private non-profit four-year colleges (from 1999-2000), in the dollars of the day."
+          },
+          {
+            "name": "private_nonprofit_4_year_real",
+            "type": "integer",
+            "description": "The same, adjusted for inflation to the latest academic year in the file (2023-24 dollars)."
+          },
+          {
+            "name": "private_for_profit_4_year",
+            "type": "integer",
+            "description": "Average tuition and required fees at private for-profit four-year colleges (from 1999-2000), in the dollars of the day."
+          },
+          {
+            "name": "private_for_profit_4_year_real",
+            "type": "integer",
+            "description": "The same, adjusted for inflation to the latest academic year in the file (2023-24 dollars)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "charges",
+      "path": "data/charges.csv",
+      "title": "Tuition, room and board by type and length of college",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "academic_year",
+          "control",
+          "level",
+          "charge"
+        ],
+        "fields": [
+          {
+            "name": "academic_year",
+            "type": "string",
+            "description": "Academic year, for example 2023-24."
+          },
+          {
+            "name": "start_year",
+            "type": "integer",
+            "description": "Calendar year the academic year starts in."
+          },
+          {
+            "name": "control",
+            "type": "string",
+            "description": "Who runs the college: All, Public, Private, Private nonprofit or Private for-profit."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "All, 4-year or 2-year colleges."
+          },
+          {
+            "name": "charge",
+            "type": "string",
+            "description": "Total, Tuition and fees, Room or Board."
+          },
+          {
+            "name": "current_dollars",
+            "type": "integer",
+            "description": "Average charge in the dollars of the day."
+          },
+          {
+            "name": "constant_dollars",
+            "type": "integer",
+            "description": "Average charge adjusted for inflation to the latest academic year in the file (2023-24 dollars)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "public-tuition",
+      "title": "After inflation, public college tuition has fallen 13% since 2015",
+      "description": "Average tuition and required fees at public four-year colleges, for a full-time undergraduate. The sticker price kept rising; from 2015 prices in general rose faster.",
+      "resources": [
+        "tuition-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.start_year)",
+            "as": "y"
+          },
+          {
+            "fold": [
+              "public_4_year_real",
+              "public_4_year"
+            ],
+            "as": [
+              "k",
+              "r"
+            ]
+          },
+          {
+            "filter": "datum.r != null && datum.r !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.r)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.k == 'public_4_year_real' ? 'In 2023-24 dollars' : 'In the dollars of the day'",
+            "as": "s"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.9
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Academic year starting",
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 8
+                },
+                "scale": {
+                  "domainMin": 1963,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Tuition and fees a year",
+                  "format": "$,d"
+                },
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "color": {
+                "field": "s",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "In 2023-24 dollars",
+                    "In the dollars of the day"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 400
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "academic_year",
+                  "title": "Academic year"
+                },
+                {
+                  "field": "s",
+                  "title": "Series"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Tuition and fees",
+                  "format": "$,d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y == 2015 && datum.k == 'public_4_year_real'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "middle",
+              "dx": 0,
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#374151",
+              "text": "2015-16: $11,400"
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y == 2023 && datum.k == 'public_4_year_real'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "end",
+              "dx": 0,
+              "dy": 22,
+              "fontSize": 12,
+              "color": "#374151",
+              "text": "2023-24: $9,900"
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "public-private",
+      "title": "A year at a private non-profit college costs four times as much as at a public one",
+      "description": "Average tuition and required fees at four-year colleges, in 2023-24 dollars, before grants and scholarships. Private non-profit figures start in 1999.",
+      "resources": [
+        "tuition-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.start_year)",
+            "as": "y"
+          },
+          {
+            "fold": [
+              "private_nonprofit_4_year_real",
+              "public_4_year_real"
+            ],
+            "as": [
+              "k",
+              "r"
+            ]
+          },
+          {
+            "filter": "datum.r != null && datum.r !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.r)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.k == 'private_nonprofit_4_year_real' ? 'Private non-profit' : 'Public'",
+            "as": "s"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.9
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Academic year starting",
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 8
+                },
+                "scale": {
+                  "domainMin": 1963,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Tuition and fees a year",
+                  "format": "$,d"
+                },
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "color": {
+                "field": "s",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Private non-profit",
+                    "Public"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 400
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "academic_year",
+                  "title": "Academic year"
+                },
+                {
+                  "field": "s",
+                  "title": "Series"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Tuition and fees",
+                  "format": "$,d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y == 2023 && datum.k == 'private_nonprofit_4_year_real'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "end",
+              "dx": 0,
+              "dy": 20,
+              "fontSize": 12,
+              "color": "#374151",
+              "text": "$39,400"
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y == 2023 && datum.k == 'public_4_year_real'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "end",
+              "dx": 0,
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#374151",
+              "text": "$9,900"
+            },
+            "encoding": {
+              "x": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
