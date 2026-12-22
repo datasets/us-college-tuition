@@ -2,8 +2,8 @@ After inflation, tuition at US public four-year colleges has fallen 13% since 20
 
 ## What stands out
 
-- **The sticker price never fell; inflation overtook it.** Public four-year tuition rose from $8,800 in 2015-16 to $9,900 in 2023-24, but other prices rose faster.
-- **Community colleges cost a third as much.** Public two-year colleges charged $3,700 in 2023-24, down 11% after inflation from their 2020 peak.
+- **The sticker price kept rising; inflation overtook it.** Public four-year tuition rose from $8,800 in 2015-16 to $9,900 in 2023-24, but prices in general rose faster. Most of the fall after inflation came from 2020 on.
+- **Community colleges cost just over a third as much.** Public two-year colleges charged $3,700 in 2023-24, down 11% after inflation from their 2020 peak.
 - **Private non-profit colleges charge four times as much as public ones,** $39,400 a year. They have become cheaper too, by 9% after inflation since 2019.
 - **Living costs more than learning at a public college.** Room and board came to $13,300 at public four-year colleges in 2023-24, against $9,900 for tuition.
 
@@ -18,6 +18,7 @@ There are no figures for 1964-65 to 1967-68. Split figures for non-profit and fo
 
 - These are list prices, before grants and scholarships. Most students pay less, especially at private colleges.
 - For public colleges the figures use the local (in-district) price, not the higher one charged to students from other states.
+- **The mix of colleges changes.** A community college that starts to offer bachelor's degrees counts as four-year from then on, which pulls the four-year average down. The College Board's own series for in-state four-year tuition fell 7% over the same years, not 13%. From 1996-97 the table covers only degree-granting colleges whose students can get federal aid.
 - Figures for 2023-24 are provisional. Room and board figures for 1985-86 are estimates, and board figures from 1986-87 are measured differently from earlier ones.
 
 ## Source and licence

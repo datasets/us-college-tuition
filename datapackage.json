@@ -160,8 +160,8 @@
   "views": [
     {
       "name": "public-tuition",
-      "title": "After inflation, public college tuition has fallen 13% since 2015",
-      "description": "Average tuition and required fees at public four-year colleges, for a full-time undergraduate. The sticker price kept rising; from 2015 prices in general rose faster.",
+      "title": "After inflation, tuition at public four-year colleges has fallen 13% since 2015",
+      "description": "Average tuition and required fees at public four-year colleges, for a full-time undergraduate. The sticker price kept rising, but since 2015 prices in general have risen more.",
       "resources": [
         "tuition-by-year"
       ],
@@ -301,7 +301,7 @@
               "type": "text",
               "align": "right",
               "dx": 0,
-              "dy": 22,
+              "dy": 62,
               "fontSize": 12,
               "color": "#374151",
               "text": "2023-24: $9,900"
