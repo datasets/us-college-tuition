@@ -192,8 +192,17 @@
             "as": "v"
           },
           {
-            "calculate": "datum.k == 'public_4_year_real' ? 'In 2023-24 dollars' : 'In the dollars of the day'",
+            "calculate": "datum.k == 'public_4_year_real' ? 'Adjusted for inflation' : 'In the dollars of the day'",
             "as": "s"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "last"
+              }
+            ]
           }
         ],
         "layer": [
@@ -234,7 +243,7 @@
                 "title": null,
                 "scale": {
                   "domain": [
-                    "In 2023-24 dollars",
+                    "Adjusted for inflation",
                     "In the dollars of the day"
                   ],
                   "range": [
@@ -269,6 +278,10 @@
             "transform": [
               {
                 "filter": "datum.y == 2015 && datum.k == 'public_4_year_real'"
+              },
+              {
+                "calculate": "datum.academic_year + ': $' + format(round(datum.v / 100) * 100, ',')",
+                "as": "label"
               }
             ],
             "mark": {
@@ -277,8 +290,7 @@
               "dx": 0,
               "dy": -12,
               "fontSize": 12,
-              "color": "#374151",
-              "text": "2015-16: $11,400"
+              "color": "#374151"
             },
             "encoding": {
               "x": {
@@ -288,13 +300,20 @@
               "y": {
                 "field": "v",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
             }
           },
           {
             "transform": [
               {
-                "filter": "datum.y == 2023 && datum.k == 'public_4_year_real'"
+                "filter": "datum.y == datum.last && datum.k == 'public_4_year_real'"
+              },
+              {
+                "calculate": "datum.academic_year + ': $' + format(round(datum.v / 100) * 100, ',')",
+                "as": "label"
               }
             ],
             "mark": {
@@ -303,8 +322,7 @@
               "dx": 0,
               "dy": 62,
               "fontSize": 12,
-              "color": "#374151",
-              "text": "2023-24: $9,900"
+              "color": "#374151"
             },
             "encoding": {
               "x": {
@@ -314,6 +332,9 @@
               "y": {
                 "field": "v",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
             }
           }
@@ -323,7 +344,7 @@
     {
       "name": "public-private",
       "title": "A year at a private non-profit college costs four times as much as at a public one",
-      "description": "Average tuition and required fees at four-year colleges, in 2023-24 dollars, before grants and scholarships. Private non-profit figures start in 1999.",
+      "description": "Average tuition and required fees at four-year colleges, in the latest year's dollars, before grants and scholarships. Private non-profit figures start in 1999.",
       "resources": [
         "tuition-by-year"
       ],
@@ -356,6 +377,15 @@
           {
             "calculate": "datum.k == 'private_nonprofit_4_year_real' ? 'Private non-profit' : 'Public'",
             "as": "s"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "y",
+                "as": "last"
+              }
+            ]
           }
         ],
         "layer": [
@@ -430,7 +460,11 @@
           {
             "transform": [
               {
-                "filter": "datum.y == 2023 && datum.k == 'private_nonprofit_4_year_real'"
+                "filter": "datum.y == datum.last && datum.k == 'private_nonprofit_4_year_real'"
+              },
+              {
+                "calculate": "'$' + format(round(datum.v / 100) * 100, ',')",
+                "as": "label"
               }
             ],
             "mark": {
@@ -439,8 +473,7 @@
               "dx": 0,
               "dy": 20,
               "fontSize": 12,
-              "color": "#374151",
-              "text": "$39,400"
+              "color": "#374151"
             },
             "encoding": {
               "x": {
@@ -450,13 +483,20 @@
               "y": {
                 "field": "v",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
             }
           },
           {
             "transform": [
               {
-                "filter": "datum.y == 2023 && datum.k == 'public_4_year_real'"
+                "filter": "datum.y == datum.last && datum.k == 'public_4_year_real'"
+              },
+              {
+                "calculate": "'$' + format(round(datum.v / 100) * 100, ',')",
+                "as": "label"
               }
             ],
             "mark": {
@@ -465,8 +505,7 @@
               "dx": 0,
               "dy": 18,
               "fontSize": 12,
-              "color": "#374151",
-              "text": "$9,900"
+              "color": "#374151"
             },
             "encoding": {
               "x": {
@@ -476,6 +515,9 @@
               "y": {
                 "field": "v",
                 "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
               }
             }
           }
