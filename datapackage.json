@@ -286,8 +286,8 @@
             ],
             "mark": {
               "type": "text",
-              "align": "center",
-              "dx": 0,
+              "align": "right",
+              "dx": 22,
               "dy": -12,
               "fontSize": 12,
               "color": "#374151"
@@ -312,15 +312,15 @@
                 "filter": "datum.y == datum.last && datum.k == 'public_4_year_real'"
               },
               {
-                "calculate": "datum.academic_year + ': $' + format(round(datum.v / 100) * 100, ',')",
+                "calculate": "[datum.academic_year + ':', '$' + format(round(datum.v / 100) * 100, ',')]",
                 "as": "label"
               }
             ],
             "mark": {
               "type": "text",
-              "align": "right",
-              "dx": 0,
-              "dy": 62,
+              "align": "left",
+              "dx": 7,
+              "dy": -4,
               "fontSize": 12,
               "color": "#374151"
             },
